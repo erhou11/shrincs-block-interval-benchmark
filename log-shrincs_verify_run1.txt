@@ -1,0 +1,15 @@
+warning: linker stderr: ignoring deprecated linker optimization setting "1"
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+shrincs-rs version 0.1.0+f6ec72b
+params: N=16 SF_MIN=548 SF_MAX=4619 SL=5777 PUBKEY=48
+stateful-small sig len = 548
+stateful UXMSS d=8, leaf 0 (smallest)          sig_B=548   ok=20000  mean_us=29.161     med_us=29.046     p01_us=27.442     p99_us=33.982     min_us=27.191     cycles=75815     us_per_B=0.05300 ns_per_B=53.003
+negative control: corrupted stateful signature rejected
+stateful-max sig len = 4619
+stateful UXMSS d=255, deepest leaf (largest)   sig_B=4619  ok=20000  mean_us=61.141     med_us=60.915     p01_us=58.447     p99_us=65.876     min_us=58.054     cycles=158956    us_per_B=0.01319 ns_per_B=13.188
+stateless sig len = 5777
+stateless SLH-DSA fallback                     sig_B=5777  ok=4000   mean_us=168.252    med_us=168.101    p01_us=161.091    p99_us=179.432    min_us=159.828    cycles=437440    us_per_B=0.02910 ns_per_B=29.098
+negative control: corrupted stateless signature rejected
+sha256 throughput: 1586.9 MiB/s, 1.563 cycles/byte, 1.563 cpb, 200 MiB hashed
