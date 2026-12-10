@@ -1,1 +1,0 @@
-MBps 239.1  cycles_per_byte(2600MHz) 10.37
