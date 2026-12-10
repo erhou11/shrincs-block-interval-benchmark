@@ -1,6 +1,7 @@
 # Bigger blocks vs shorter blocks: measured verification cost for a SHRINCS-era Bitcoin
 
-**Pathways Lead:** filed 2026-12-10 on case `tradeoffs` under handle `quantumnico` (lead id added here within minutes of filing)
+**Pathways Lead:** `lead_0mxgxt4w4e19ad3d3cdf5efec` (case `tradeoffs`, handle `quantumnico`, filed 2026-12-10T02:27:52Z)
+**Repository:** https://github.com/erhou11/shrincs-block-interval-benchmark
 **AIBTC bounty:** `mxgw3doj4cfdb83c3a4a`
 **Prepared:** 2026-12-10
 
