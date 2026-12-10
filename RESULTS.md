@@ -6,7 +6,7 @@
 **Prepared:** 2026-12-10
 
 Everything numeric below is either **measured on the machine described in §1** or **derived from
-those measurements by the script `model.py` in this gist**. Nothing is copied from the post. The
+those measurements by the script `model.py` in this repository**. Nothing is copied from the post. The
 only inputs taken from Jakob's post are the three transaction sizes in vB (154 / 298 / 1,605), and
 they are re-derived here from byte counts so that the witness discount — the gap between *vB* and
 *actual bytes on the wire and on disk* — is explicit.
@@ -77,7 +77,7 @@ zig cc -O3 -DNDEBUG -DENABLE_MODULE_SCHNORRSIG=1 -DENABLE_MODULE_EXTRAKEYS=1 \
   secp256k1/src/secp256k1.c secp256k1/src/precomputed_ecmult.c \
   secp256k1/src/precomputed_ecmult_gen.c -o schnorr_bench && ./schnorr_bench 20000
 
-# 4. SHRINCS verification (shrincs-rs, harness added by this gist)
+# 4. SHRINCS verification (shrincs-rs, harness added by this entry)
 cp verify_bench_puff.rs shrincs-rs/examples/ && cd shrincs-rs
 cargo run --release --example verify_bench_puff
 
