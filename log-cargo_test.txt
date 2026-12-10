@@ -1,0 +1,81 @@
+warning: linker stderr: ignoring deprecated linker optimization setting "1"
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+warning: `shrincs` (lib test) generated 1 warning
+warning: `shrincs` (test "upstream") generated 1 warning (1 duplicate)
+warning: `shrincs` (test "kat") generated 1 warning (1 duplicate)
+warning: `shrincs` (test "acvp") generated 1 warning (1 duplicate)
+warning: `shrincs` (example "verify_bench_puff") generated 1 warning (1 duplicate)
+warning: `shrincs` (example "interop") generated 1 warning (1 duplicate)
+warning: `shrincs` (test "suites") generated 1 warning (1 duplicate)
+warning: `shrincs` (example "bench") generated 1 warning (1 duplicate)
+warning: `shrincs` (example "compare") generated 1 warning (1 duplicate)
+warning: `shrincs` (test "structure") generated 1 warning (1 duplicate)
+    Finished `release` profile [optimized] target(s) in 0.73s
+     Running unittests src/lib.rs (target/release/build/shrincs/d6a436032742c849/out/shrincs-d6a436032742c849)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/acvp.rs (target/release/build/shrincs/3e64c724ca8a86da/out/acvp-3e64c724ca8a86da)
+
+running 3 tests
+test keygen_matches_nist_vectors ... ok
+test signatures_match_nist_vectors ... ok
+test verification_matches_nist_vectors_including_the_negative_cases ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/kat.rs (target/release/build/shrincs/aa66437de4e59d4b/out/kat-aa66437de4e59d4b)
+
+running 8 tests
+test parameters_match_the_draft ... ok
+test components_match_the_reference ... ok
+test signature_sizes_follow_the_size_law ... ok
+test budget_exhaustion_falls_back_rather_than_failing ... ok
+test version_names_the_upstream_commit_the_vectors_came_from ... ok
+test tampering_is_rejected ... ok
+test keys_and_signatures_match_the_reference ... ok
+test the_whole_message_is_signed_not_a_prefix ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.27s
+
+     Running tests/structure.rs (target/release/build/shrincs/50012c952fd0f669/out/structure-50012c952fd0f669)
+
+running 8 tests
+test budget_counts_exactly_the_usable_leaves ... ok
+test balanced_depth_is_capped_at_64 ... ok
+test every_counted_leaf_is_selectable_and_none_beyond ... ok
+test from_bytes_admits_only_what_keygen_can_make ... ok
+test keygen_refuses_over_the_ceiling_before_hashing ... ok
+test a_long_context_is_an_error_not_a_panic ... ok
+test sign_refuses_a_key_with_a_malformed_structure ... ok
+test the_ceiling_moves_in_both_directions ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running tests/suites.rs (target/release/build/shrincs/fc6339e1da5269f7/out/suites-fc6339e1da5269f7)
+
+running 1 test
+test the_default_entry_points_are_the_specified_scheme ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/upstream.rs (target/release/build/shrincs/e26835f5565041c4/out/upstream-e26835f5565041c4)
+
+running 3 tests
+test vectors_match_upstream_fingerprints ... ok
+test signatures_match_upstream ... ok
+test keygen_matches_upstream ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+   Doc-tests shrincs
+
+running 1 test
+test src/lib.rs - (line 28) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.78s
+
