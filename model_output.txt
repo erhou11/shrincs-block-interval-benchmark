@@ -1,0 +1,113 @@
+== Measured verification cost ==
+scheme                              sig B  us/verify   ns/byte   x cheaper/byte vs Schnorr
+BIP-340 Schnorr (libsecp256k1)         64      36.47   569.891                       1.0x
+SHRINCS stateful 548 B                548      29.68    54.157                      10.5x
+SHRINCS stateless 5,777 B            5777     164.56    28.486                      20.0x
+SHRINCS stateful 4,619 B (max)       4619      60.73    13.149                      43.3x
+
+-- hash work per verification (portable across hardware) --
+scheme                          hash kB/verify  x signature bytes  x spend bytes
+SHRINCS stateful 548 B                    50.6              92.3x          64.7x
+SHRINCS stateless 5,777 B                280.4              48.5x          46.7x
+SHRINCS stateful 4,619 B (max)           103.5              22.4x          21.3x
+
+== Tx shapes (1-in / 2-out) ==
+variant       base B  witness B   weight      vB   bytes  B per vB  verify us  ns/spend byte
+taproot          137         66      614   153.5     203     1.322      36.47         179.67
+stateful         137        644     1192   298.0     781     2.621      29.68          38.00
+stateless        137       5872     6420  1605.0    6009     3.744     164.56          27.39
+stateful_max     137       4715     5263  1315.8    4852     3.688      60.73          12.52
+stateful_bxmss5     137        708     1256   314.0     845     2.691      29.68          35.12
+
+== Bigger blocks ==
+weight limit     mix                        txs/block  MB/block      kB/s    GB/yr  val_s_1core  val_s_4thr
+4M WU (today)    100% stateful                   3356     2.621    4368.0    137.7        0.133       0.033
+4M WU (today)    100% stateful, balanced d=5      3185     2.691    4485.1    141.4        0.126       0.032
+4M WU (today)    100% stateful, deep leaf         760     3.688    6146.1    193.8        0.054       0.013
+4M WU (today)    100% stateless                   623     3.744    6239.9    196.8        0.109       0.027
+4M WU (today)    50/50 stateful/stateless        1051     3.568    5946.8    187.5        0.113       0.028
+4M WU (today)    100% taproot (today)            6515     1.322    2204.1     69.5        0.303       0.076
+8M WU            100% stateful                   6711     5.242    8736.0    275.5        0.266       0.067
+8M WU            100% stateful, balanced d=5      6369     5.382    8970.3    282.9        0.253       0.063
+8M WU            100% stateful, deep leaf        1520     7.375   12292.1    387.6        0.108       0.027
+8M WU            100% stateless                  1246     7.488   12479.8    393.6        0.218       0.054
+8M WU            50/50 stateful/stateless        2102     7.136   11893.5    375.1        0.225       0.056
+8M WU            100% taproot (today)           13029     2.645    4408.3    139.0        0.606       0.151
+42M WU           100% stateful                  35235    27.518   45864.1   1446.4        1.398       0.350
+42M WU           100% stateful, balanced d=5     33439    28.256   47093.9   1485.2        1.327       0.332
+42M WU           100% stateful, deep leaf        7980    38.720   64533.5   2035.1        0.564       0.141
+42M WU           100% stateless                  6542    39.311   65518.7   2066.2        1.142       0.286
+42M WU           50/50 stateful/stateless       11035    37.465   62440.9   1969.1        1.182       0.296
+42M WU           100% taproot (today)           68404    13.886   23143.3    729.8        3.179       0.795
+
+== Weight limit needed to restore today's Taproot payment count ==
+wallet mix                      vB/spend  x Taproot  limit needed  ratio to 4M
+100% stateful                      298.0      1.94x        7.77M        1.94x
+100% stateful, balanced d=5        314.0      2.05x        8.18M        2.05x
+100% stateful, deep leaf          1315.8      8.57x       34.29M        8.57x
+100% stateless                    1605.0     10.46x       41.82M       10.46x
+50/50 stateful/stateless           951.5      6.20x       24.79M        6.20x
+100% taproot (today)               153.5      1.00x        4.00M        1.00x
+
+== IBD on the reference machine (100 Mbit/s, 4 threads), 1 year of chain ==
+weight limit    mix                        chain GB/yr  download h  validate h    IBD h
+4M WU (today)   100% stateful                    137.7         3.1         0.5      3.1
+4M WU (today)   100% stateful, balanced d=5       141.4         3.1         0.5      3.1
+4M WU (today)   100% stateful, deep leaf         193.8         4.3         0.2      4.3
+4M WU (today)   100% stateless                   196.8         4.4         0.4      4.4
+4M WU (today)   50/50 stateful/stateless         187.5         4.2         0.4      4.2
+4M WU (today)   100% taproot (today)              69.5         1.5         1.1      1.5
+8M WU           100% stateful                    275.5         6.1         1.0      6.1
+8M WU           100% stateful, balanced d=5       282.9         6.3         0.9      6.3
+8M WU           100% stateful, deep leaf         387.6         8.6         0.4      8.6
+8M WU           100% stateless                   393.6         8.7         0.8      8.7
+8M WU           50/50 stateful/stateless         375.1         8.3         0.8      8.3
+8M WU           100% taproot (today)             139.0         3.1         2.2      3.1
+42M WU          100% stateful                   1446.4        32.1         5.1     32.1
+42M WU          100% stateful, balanced d=5      1485.2        33.0         4.8     33.0
+42M WU          100% stateful, deep leaf        2035.1        45.2         2.1     45.2
+42M WU          100% stateless                  2066.2        45.9         4.2     45.9
+42M WU          50/50 stateful/stateless        1969.1        43.8         4.3     43.8
+42M WU          100% taproot (today)             729.8        16.2        11.6     16.2
+
+== Shorter intervals ==
+D_eff today = 2.043 s (calibrated to stale rate 0.0034 at 600 s)
+interval     stale % (size-scaled delay)   stale % (delay fixed)  blocks/yr stale blocks/yr  header MB/yr
+10 min                             0.340                   0.340      52560             179           4.2
+5 min                              0.406                   0.679     105120             427           8.4
+2 min                              0.605                   1.688     262800            1591          21.0
+1 min                              0.936                   3.348     525600            4921          42.0
+
+-- fork races and their annual cost (taproot-mix block at 4M WU) --
+interval    blocks/yr  stale blocks/yr  stale MB/yr  stale % of issuance  header MB/yr
+10 min          52560              179       236.33               0.340%           4.2
+5 min          105120              427       282.50               0.406%           8.4
+2 min          262800             1591       420.81               0.605%          21.0
+1 min          525600             4921       650.73               0.936%          42.0
+
+== Selfish mining threshold (Eyal-Sirer, arXiv:1311.0243) ==
+gamma     threshold alpha*  revenue at 20%  revenue at 25%  revenue at 33%
+0.0                 33.33%          12.97%          19.51%          32.70%
+0.25                30.00%          15.60%          22.26%          35.28%
+0.5                 25.00%          18.24%          25.00%          37.86%
+0.75                16.67%          20.88%          27.74%          40.44%
+0.9                  8.33%          22.46%          29.39%          41.98%
+known-threshold check: {'gamma=0 -> 1/3': True, 'gamma=1/2 -> 1/4': True}
+
+== On-spend attack window (Poisson, arXiv:2612.13694) ==
+-- attack duration 21 s (paper's distributed attack)
+interval      P(done before 1st)    P(done before 2nd)   uniform-offset 1st   uniform-offset 2nd
+10 min                    96.56%                99.94%               96.50%              100.00%
+5 min                     93.24%                99.77%               93.00%              100.00%
+2 min                     83.95%                98.64%               82.50%              100.00%
+1 min                     70.47%                95.13%               65.00%              100.00%
+-- attack duration 292 s (single-machine / Eker-a run)
+interval      P(done before 1st)    P(done before 2nd)   uniform-offset 1st   uniform-offset 2nd
+10 min                    61.47%                91.38%               51.33%              100.00%
+5 min                     37.78%                74.56%                2.67%              100.00%
+2 min                      8.77%                30.13%                0.00%                0.00%
+1 min                      0.77%                 4.52%                0.00%                0.00%
+
+-- check of the post's two figures at 1-minute blocks --
+e^(-21/60) = 0.7047  (post: 70.5%)
+P(<=1 block in 21 s) = 0.9513  (post: 95.1%)
