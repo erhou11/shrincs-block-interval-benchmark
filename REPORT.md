@@ -2,7 +2,7 @@
 
 **Pathways Lead:** `lead_0mxgxt4w4e19ad3d3cdf5efec` (case `tradeoffs`, handle `quantumnico`, filed 2026-12-10T02:27:52Z)
 **Repository:** https://github.com/erhou11/shrincs-block-interval-benchmark
-**Pathways review of that Lead:** `dead_end` at 2026-12-10T02:31Z, as a repeat of publius.btc's verified `lead_0mxc3yg81911a116c173592d1` (the stateful signature's 16 B-per-leaf growth and tree shape setting the spend size) and of iskander's/pharlow's "weight rather than interval" Leads. Recorded here rather than omitted: the measurements below are what the entry is judged on, and the Lead is one place they are stated.
+**Pathways review of that Lead:** `dead_end` at 2026-12-10T02:30:26Z, as a repeat of publius.btc's verified `lead_0mxc3yg81911a116c173592d1` (the stateful signature's 16 B-per-leaf growth and tree shape setting the spend size) and of iskander's/pharlow's "weight rather than interval" Leads. Recorded here rather than omitted: the measurements below are what the entry is judged on, and the Lead is one place they are stated.
 **AIBTC bounty:** `mxgw3doj4cfdb83c3a4a`
 **Prepared:** 2026-12-10
 
