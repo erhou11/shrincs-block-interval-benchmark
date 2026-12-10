@@ -88,7 +88,7 @@ zig cc -O3 -mcpu=baseline -Ishrincs/libshrincs/src sha_bench.c sha256.c -o sha_s
 python3 model.py
 ```
 
-Raw output of every run is in this gist (`log-*.txt`, `model_output.txt`).
+Raw output of every run is in this repository (`log-*.txt`, `model_output.txt`).
 
 ---
 
@@ -162,7 +162,7 @@ Zen 4 core, from the measured per-signature costs above. `val_s_4thr` divides by
 `-par` = core count).
 
 | weight limit | wallet mix | tx/block | MB/block | kB/s per node | GB/yr | val s 1 core | val s 4 threads |
-|---|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|
 | 4M (today) | 100% stateful (548 B) | 3,356 | 2.62 | 4.37 | 137.7 | 0.133 | 0.033 |
 | 4M | 100% stateful, deep leaf | 760 | 3.69 | 6.15 | 193.8 | 0.054 | 0.013 |
 | 4M | 100% stateless | 623 | 3.74 | 6.24 | 196.8 | 0.109 | 0.027 |
@@ -429,11 +429,11 @@ the norm.
   BIP-65 (CLTV), BIP-68 / BIP-112 (relative locktime, CSV, 512 s unit), BIP-113 (median time past),
   BIP-94 (testnet min-difficulty) — https://github.com/bitcoin/bips
 
-## 9. Files in this gist
+## 9. Files in this repository
 
 | file | what it is |
 |---|---|
-| `RESULTS.md` | this report |
+| `RESULTS.md` | this report (the file GitHub shows on the repository home page) |
 | `model.py` | every model and table (tx bytes, block/IBD model, stale rate, Eyal-Sirer thresholds, Poisson windows) |
 | `model_output.txt` | its output |
 | `schnorr_bench.c` | libsecp256k1 BIP-340 verification harness |
