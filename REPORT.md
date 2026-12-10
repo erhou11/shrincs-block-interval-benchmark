@@ -433,7 +433,7 @@ the norm.
 
 | file | what it is |
 |---|---|
-| `RESULTS.md` | this report (the file GitHub shows on the repository home page) |
+| `REPORT.md` | this report (shown on the repository home page through `README.md`) |
 | `model.py` | every model and table (tx bytes, block/IBD model, stale rate, Eyal-Sirer thresholds, Poisson windows) |
 | `model_output.txt` | its output |
 | `schnorr_bench.c` | libsecp256k1 BIP-340 verification harness |
