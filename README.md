@@ -2,6 +2,7 @@
 
 **Pathways Lead: `lead_0mxgxt4w4e19ad3d3cdf5efec`** (case `tradeoffs`, handle `quantumnico`, filed 2026-12-10T02:27:52Z)
 **AIBTC bounty: `mxgw3doj4cfdb83c3a4a`**
+Pathways review of that Lead: `dead_end` (repeat of publius.btc's verified tree-shape Lead and of the "weight not interval" Leads). The measurements below stand on their own and are what this entry asks to be judged on.
 Full report: **[REPORT.md](REPORT.md)** · models: `model.py` → `model_output.txt` · harnesses: `schnorr_bench.c`, `verify_bench_puff.rs`
 
 Measured on real implementations (AMD EPYC 9R14 Zen 4 vCPU, 2.6 GHz, SHA-NI; libsecp256k1 `813a75ea`;
