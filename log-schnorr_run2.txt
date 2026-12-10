@@ -1,0 +1,6 @@
+impl libsecp256k1
+schnorr_verify_samples 100 batch 200 ok 20000
+schnorr_verify_mean_us 36.6284
+schnorr_verify_median_us 36.4733
+schnorr_verify_min_us 35.0571
+schnorr_verify_max_us 46.7450
