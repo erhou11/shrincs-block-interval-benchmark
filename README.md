@@ -2,7 +2,7 @@
 
 **Pathways Lead: `lead_0mxgxt4w4e19ad3d3cdf5efec`** (case `tradeoffs`, handle `quantumnico`, filed 2026-12-10T02:27:52Z)
 **AIBTC bounty: `mxgw3doj4cfdb83c3a4a`**
-Full report: **[RESULTS.md](RESULTS.md)** · models: `model.py` → `model_output.txt` · harnesses: `schnorr_bench.c`, `verify_bench_puff.rs`
+Full report: **[REPORT.md](REPORT.md)** · models: `model.py` → `model_output.txt` · harnesses: `schnorr_bench.c`, `verify_bench_puff.rs`
 
 Measured on real implementations (AMD EPYC 9R14 Zen 4 vCPU, 2.6 GHz, SHA-NI; libsecp256k1 `813a75ea`;
 SHRINCS draft `5a6878a` through the native `shrincs-rs` `e4b37e8`, cross-verified in both directions against
@@ -34,8 +34,8 @@ Headline results:
 activation, make balanced BXMSS d=5 the wallet default, and keep 10-minute blocks; interval shortening is a
 security measure that only a minutes-scale quantum timeline could justify.
 
-What would prove this wrong is in [RESULTS.md §7](RESULTS.md#7-what-would-prove-me-wrong-short-form);
-sources with dates and full URLs are in [§8](RESULTS.md#8-sources).
+What would prove this wrong is in [REPORT.md §7](REPORT.md#7-what-would-prove-me-wrong-short-form);
+sources with dates and full URLs are in [§8](REPORT.md#8-sources).
 
 ---
 
@@ -43,7 +43,7 @@ sources with dates and full URLs are in [§8](RESULTS.md#8-sources).
 
 | file | what it is |
 |---|---|
-| `RESULTS.md` | the full report: method, measurements, all models, verdict, what would prove it wrong, sources |
+| `REPORT.md` | the full report: method, measurements, all models, verdict, what would prove it wrong, sources |
 | `model.py` / `model_output.txt` | every model and table (tx bytes, block/IBD model, stale rate, Eyal-Sirer thresholds, Poisson windows) and its output |
 | `schnorr_bench.c` | libsecp256k1 BIP-340 verification harness |
 | `verify_bench_puff.rs` | SHRINCS verification harness (548 B, 4,619 B, 5,777 B, SHA-256 throughput, negative controls) |
