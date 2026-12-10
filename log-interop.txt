@@ -1,0 +1,7 @@
+upstream 5a6878a, 6 random cases
+  rust signs   -> python verifies : 6/6
+  python signs -> rust verifies   : 18/18 agree (6 accept, 12 reject)
+  explicit opt_rand, byte-identical: 6/6
+  opt_rand changes the stateless signature : 1/1
+  opt_rand ignored by the stateful path    : 5/5
+cross-verification: OK
